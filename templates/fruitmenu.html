@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Fruit Shop</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #e8fff3, #fffde8);
+            padding: 30px;
+            overflow-x: hidden;
+        }
+
+        /* ผลไม้ตกแต่ง */
+
+        .fruit-bg{
+            position: fixed;
+            font-size: 80px;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .f1{
+            top: 20px;
+            left: 20px;
+        }
+
+        .f2{
+            top: 100px;
+            right: 50px;
+        }
+
+        .f3{
+            bottom: 20px;
+            left: 100px;
+        }
+
+        .f4{
+            bottom: 50px;
+            right: 80px;
+        }
+
+        h1{
+            color: #3d8361;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .btn{
+            background: #7bdcb5;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        table{
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th{
+            background: #b7efc5;
+            padding: 15px;
+            color: #2d6a4f;
+        }
+
+        td{
+            padding: 15px;
+            text-align: center;
+        }
+
+        tr:nth-child(even){
+            background: #fff9db;
+        }
+
+        tr:nth-child(odd){
+            background: #f1fff5;
+        }
+
+        .edit{
+            background: #b7efc5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #1b4332;
+            font-weight: bold;
+        }
+
+        .delete{
+            background: #ffe066;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #7f5539;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ผลไม้ตกแต่ง -->
+
+    <div class="fruit-bg f1">🍉</div>
+    <div class="fruit-bg f2">🍋</div>
+    <div class="fruit-bg f3">🍓</div>
+    <div class="fruit-bg f4">🥝</div>
+
+    <h1>🍍 Fruit Shop 🍓</h1>
+
+    <a href="/append" class="btn">
+        ➕ เพิ่มสินค้า
+    </a>
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>ชื่อผลไม้</th>
+            <th>จำนวน</th>
+            <th>สวน</th>
+            <th>จัดการ</th>
+
+        </tr>
+
+        {% for fruit in fruits %}
+
+        <tr>
+
+            <td>{{ fruit.f_id }}</td>
+            <td>{{ fruit.fruit }}</td>
+            <td>{{ fruit.stock }}</td>
+            <td>{{ fruit.or_ow_name }}</td>
+
+            <td>
+
+                <a
+                    href="/edit/{{ fruit.f_id }}"
+                    class="edit"
+                >
+                    ✏️ แก้ไข
+                </a>
+
+                <a
+                    href="/delete/{{ fruit.f_id }}"
+                    class="delete"
+                >
+                    🗑️ ลบ
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

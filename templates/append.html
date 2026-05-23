@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>เพิ่มสินค้า</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #e8fff3, #fffde8);
+            padding: 30px;
+        }
+
+        .box{
+            width: 400px;
+            background: white;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            color: #40916c;
+        }
+
+        input, select{
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button{
+            background: #95d5b2;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        button:hover{
+            background: #74c69d;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🍇 เพิ่มสินค้า 🍍</h1>
+
+    <form method="POST">
+
+        <p>ชื่อผลไม้</p>
+        <input type="text" name="fruit">
+
+        <p>จำนวน</p>
+        <input type="number" name="stock">
+
+        <p>ชื่อสวน</p>
+
+        <select name="owner">
+
+            {% for owner in owners %}
+
+            <option value="{{ owner.or_ow_id }}">
+
+                {{ owner.or_ow_name }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            💾 บันทึกข้อมูล
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
